@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sharmila ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.container{
+    width:90%;
+    max-width:360px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    z-index:2;
+    position:relative;
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#444;
+    line-height:1.7;
+    margin-bottom:18px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    margin:10px;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#d9d9d9;
+}
+
+img{
+    width:230px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    top:-20px;
+    color:red;
+    animation:fall linear forwards;
+    z-index:1;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-10vh);
+    }
+
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="container" id="page1">
+
+    <h1>Are you Sharmila Magar? ❤️</h1>
+
+    <button class="yes" onclick="nextPage()">Yes ❤️</button>
+    <button class="no" onclick="liePage()">No</button>
+
+</div>
+
+<!-- LIE PAGE -->
+
+<div class="container hidden" id="lie">
+
+    <h1>You are lying 😭</h1>
+
+    <p>
+        I know it's you ❤️
+    </p>
+
+    <button class="yes" onclick="backPage()">Go Back</button>
+
+</div>
+
+<!-- STORY PAGE -->
+
+<div class="container hidden" id="story">
+
+    <h1>Hey Sharmila ❤️</h1>
+
+    <p>
+        It's funny how someone can become so special
+        without even meeting in real life...
+        <br><br>
+
+        We started with simple conversations,
+        but slowly you became part of my everyday happiness 💖
+        <br><br>
+
+        Every notification from you makes me smile.
+        Every conversation feels peaceful.
+        <br><br>
+
+        Maybe distance exists between us,
+        but feelings don't care about distance ❤️
+        <br><br>
+
+        So I made this little website
+        because sometimes words alone are not enough...
+    </p>
+
+    <h2 style="color:#ff4d6d;">
+        Will you be my forever? 🥺
+    </h2>
+
+    <button class="yes" onclick="finalPage()">Yes ❤️</button>
+
+    <button class="no" id="moveBtn">No</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="container hidden" id="final">
+
+    <h1>You made me the happiest person ❤️</h1>
+
+    <p>
+        I promise to always appreciate you,
+        care for you,
+        and never let your smile fade 💕
+        <br><br>
+
+        Maybe this started online...
+        but my feelings for you are real ❤️
+    </p>
+
+    <!-- PUT HER PHOTO -->
+    <img src="photo.jpg" alt="Sharmila">
+
+    <h2 style="margin-top:20px; color:#ff4d6d;">
+        I Love You Sharmila 🌹
+    </h2>
+
+</div>
+
+<script>
+
+function nextPage(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("story").classList.remove("hidden");
+}
+
+function liePage(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("lie").classList.remove("hidden");
+}
+
+function backPage(){
+    document.getElementById("lie").classList.add("hidden");
+    document.getElementById("page1").classList.remove("hidden");
+}
+
+function finalPage(){
+    document.getElementById("story").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+/* MOVING NO BUTTON */
+
+const moveBtn = document.getElementById("moveBtn");
+
+moveBtn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+
+    moveBtn.style.position = "relative";
+    moveBtn.style.left = x + "px";
+    moveBtn.style.top = y + "px";
+
+});
+
+/* SLOW FALLING HEARTS */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = Math.random() * 15 + 15 + "px";
+
+    heart.style.animationDuration = Math.random() * 8 + 8 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },16000);
+
+}
+
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
